@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SayaliWeb Premium | Business Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --dark:#050816;
+  --navy:#0f172a;
+  --gold:#facc15;
+  --gold-dark:#ca8a04;
+  --cyan:#38bdf8;
+  --white:#ffffff;
+  --soft:#f8fafc;
+  --text:#1e293b;
+  --muted:#64748b;
+  --glass:rgba(255,255,255,0.08);
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--soft);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* PREMIUM PRELOADER */
+#preloader{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#1e3a8a,#050816 65%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:99999;
+  color:white;
+}
+.loader-ring{
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  border:5px solid rgba(255,255,255,.18);
+  border-top-color:var(--gold);
+  animation:spin 1s linear infinite;
+  margin-bottom:22px;
+}
+#preloader h2{
+  font-family:'Playfair Display',serif;
+  font-size:34px;
+  letter-spacing:1px;
+}
+#preloader span{color:var(--gold);}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TOP BAR */
+.topbar{
+  background:#020617;
+  color:#cbd5e1;
+  padding:9px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:14px;
+}
+.topbar i{color:var(--gold);margin-right:7px;}
+
+/* NAVBAR */
+nav{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  padding:18px 8%;
+  background:rgba(5,8,22,.88);
+  backdrop-filter:blur(18px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.logo{
+  color:white;
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--gold);}
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-btn{
+  background:linear-gradient(135deg,var(--gold),#f97316);
+  color:#111!important;
+  padding:10px 20px;
+  border-radius:30px;
+  font-weight:800!important;
+}
+.menu-btn{
+  display:none;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:70px 8%;
+  background:
+    linear-gradient(rgba(5,8,22,.82),rgba(5,8,22,.86)),
+    url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2069&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  width:460px;
+  height:460px;
+  background:radial-gradient(circle,rgba(250,204,21,.28),transparent 65%);
+  top:12%;
+  left:8%;
+  animation:float 6s ease-in-out infinite;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:360px;
+  height:360px;
+  background:radial-gradient(circle,rgba(56,189,248,.25),transparent 65%);
+  bottom:10%;
+  right:8%;
+  animation:float 7s ease-in-out infinite reverse;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-28px)}
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:950px;
+}
+.badge{
+  display:inline-block;
+  padding:10px 22px;
+  border:1px solid rgba(250,204,21,.5);
+  border-radius:40px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(8px);
+  color:#fde68a;
+  margin-bottom:22px;
+  font-size:14px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:72px;
+  line-height:1.08;
+  margin-bottom:22px;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--gold),#fb923c);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{
+  max-width:760px;
+  margin:auto;
+  color:#dbeafe;
+  font-size:19px;
+  margin-bottom:35px;
+}
+.btn{
+  display:inline-block;
+  padding:15px 34px;
+  background:linear-gradient(135deg,var(--gold),#f97316);
+  color:#111;
+  text-decoration:none;
+  border:none;
+  border-radius:40px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.35s;
+}
+.btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 18px 40px rgba(250,204,21,.28);
+}
+.btn-outline{
+  background:transparent;
+  color:white;
+  border:2px solid rgba(250,204,21,.8);
+  margin-left:12px;
+}
+.btn-outline:hover{
+  background:rgba(250,204,21,.12);
+}
+
+section{padding:95px 8%;}
+.section-title{
+  text-align:center;
+  margin-bottom:58px;
+}
+.section-title small{
+  color:var(--gold-dark);
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.section-title h2{
+  font-family:'Playfair Display',serif;
+  font-size:46px;
+  color:var(--dark);
+  margin:10px 0;
+}
+.section-title p{
+  color:var(--muted);
+  max-width:650px;
+  margin:auto;
+}
+
+/* PREMIUM GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+}
+.card{
+  background:white;
+  border-radius:26px;
+  padding:34px 28px;
+  box-shadow:0 14px 40px rgba(15,23,42,.08);
+  transition:.35s;
+  border:1px solid rgba(15,23,42,.06);
+}
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 22px 55px rgba(15,23,42,.14);
+}
+.card i{
+  width:66px;
+  height:66px;
+  line-height:66px;
+  text-align:center;
+  border-radius:20px;
+  background:linear-gradient(135deg,#fef3c7,#fde68a);
+  color:#92400e;
+  font-size:28px;
+  margin-bottom:20px;
+}
+.card h3{
+  color:var(--dark);
+  margin-bottom:10px;
+  font-size:22px;
+}
+.card p{color:var(--muted);}
+
+/* ABOUT */
+.about-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.about-img{
+  position:relative;
+}
+.about-img img{
+  width:100%;
+  border-radius:30px;
+  box-shadow:0 25px 60px rgba(0,0,0,.18);
+}
+.about-card{
+  position:absolute;
+  bottom:-28px;
+  right:-20px;
+  background:white;
+  padding:24px;
+  border-radius:22px;
+  box-shadow:0 18px 45px rgba(15,23,42,.18);
+}
+.about-card h3{color:var(--gold-dark);font-size:32px;}
+.about-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:44px;
+  line-height:1.15;
+  margin-bottom:18px;
+}
+.check-list{margin:24px 0;}
+.check-list p{margin-bottom:12px;color:var(--muted);}
+.check-list i{color:var(--gold-dark);margin-right:8px;}
+
+/* SERVICES */
+.services{background:#fff7ed;}
+
+/* PORTFOLIO */
+.portfolio-card{
+  padding:0;
+  overflow:hidden;
+}
+.portfolio-card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  transition:.45s;
+}
+.portfolio-card:hover img{transform:scale(1.08);}
+.portfolio-content{padding:26px;}
+.tag{
+  display:inline-block;
+  background:#fef3c7;
+  color:#92400e;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+/* STATS */
+.stats{
+  background:radial-gradient(circle at top left,#1e3a8a,#050816 60%);
+  color:white;
+}
+.stats .section-title h2{color:white;}
+.stats .section-title p{color:#cbd5e1;}
+.stats-box{text-align:center;}
+.stats-box h2{
+  font-size:54px;
+  color:var(--gold);
+}
+.stats-box p{color:#cbd5e1;}
+
+/* PROCESS */
+.process-step{text-align:center;}
+.process-step span{
+  width:64px;
+  height:64px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#f97316);
+  color:#111;
+  font-weight:900;
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+/* PRICING */
+.pricing{background:#f8fafc;}
+.price-card{
+  text-align:center;
+  position:relative;
+}
+.popular{
+  border:2px solid var(--gold);
+  transform:scale(1.03);
+}
+.popular::before{
+  content:'Most Popular';
+  position:absolute;
+  top:-16px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--gold),#f97316);
+  color:#111;
+  padding:7px 18px;
+  border-radius:20px;
+  font-weight:800;
+  font-size:13px;
+}
+.price{
+  font-size:46px;
+  color:var(--gold-dark);
+  font-weight:900;
+  margin:16px 0;
+}
+.price-card ul{
+  list-style:none;
+  margin:24px 0;
+}
+.price-card li{
+  margin:12px 0;
+  color:var(--muted);
+}
+.price-card li i{color:var(--gold-dark);margin-right:8px;}
+
+/* TESTIMONIAL */
+.testimonials{background:#fff7ed;}
+.review-box{
+  max-width:860px;
+  margin:auto;
+  background:white;
+  padding:45px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 18px 50px rgba(15,23,42,.1);
+}
+.review-box i{
+  font-size:46px;
+  color:var(--gold-dark);
+  margin-bottom:18px;
+}
+.review-box p{
+  font-size:19px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+.review-controls{text-align:center;margin-top:25px;}
+.review-controls button{
+  width:45px;
+  height:45px;
+  border:none;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#f97316);
+  color:#111;
+  cursor:pointer;
+  margin:6px;
+  font-weight:800;
+}
+
+/* FAQ */
+.faq-item{
+  background:white;
+  border-radius:18px;
+  margin-bottom:16px;
+  box-shadow:0 8px 25px rgba(15,23,42,.06);
+  overflow:hidden;
+}
+.faq-question{
+  padding:20px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  font-weight:800;
+}
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  color:var(--muted);
+  padding:0 24px;
+  transition:.3s;
+}
+.faq-item.active .faq-answer{
+  max-height:150px;
+  padding:0 24px 20px;
+}
+
+/* CONTACT */
+.contact{
+  background:linear-gradient(135deg,#050816,#0f172a);
+  color:white;
+}
+.contact .section-title h2{color:white;}
+.contact .section-title p{color:#cbd5e1;}
+.contact-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.contact-form,
+.contact-info{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  padding:34px;
+  border-radius:28px;
+}
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:16px;
+  margin-bottom:16px;
+  border:none;
+  border-radius:14px;
+  outline:none;
+  background:rgba(255,255,255,.95);
+}
+.contact-info p{
+  color:#cbd5e1;
+  margin-bottom:16px;
+}
+.contact-info i{color:var(--gold);margin-right:8px;}
+.social-icons a{
+  display:inline-block;
+  width:45px;
+  height:45px;
+  line-height:45px;
+  text-align:center;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#f97316);
+  color:#111;
+  margin-right:8px;
+  transition:.3s;
+}
+.social-icons a:hover{transform:translateY(-5px);}
+
+/* FOOTER */
+footer{
+  background:#020617;
+  color:#cbd5e1;
+  text-align:center;
+  padding:28px 8%;
+}
+footer span{color:var(--gold);}
+
+/* FLOATING BUTTONS */
+.whatsapp,
+.backtop{
+  position:fixed;
+  right:22px;
+  width:56px;
+  height:56px;
+  line-height:56px;
+  text-align:center;
+  border-radius:50%;
+  z-index:999;
+  color:white;
+  font-size:25px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.whatsapp{bottom:22px;background:#25d366;}
+.backtop{bottom:90px;background:var(--gold-dark);font-size:20px;}
+
+/* REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(55px);
+  transition:.85s ease;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+  .topbar{display:none;}
+  .menu-btn{display:block;}
+  .nav-links{
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    background:#050816;
+    flex-direction:column;
+    padding:24px;
+    display:none;
+  }
+  .nav-links.active{display:flex;}
+  .hero h1{font-size:44px;}
+  .about-wrap,.contact-wrap{grid-template-columns:1fr;}
+  .about-card{position:static;margin-top:18px;}
+  .btn-outline{margin-left:0;margin-top:12px;}
+  .popular{transform:scale(1);}
+}
+
+@media(max-width:520px){
+  section{padding:75px 6%;}
+  .hero{padding:80px 6%;}
+  .hero h1{font-size:38px;}
+  .section-title h2{font-size:34px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="loader-ring"></div>
+  <h2>Sayali<span>Web</span></h2>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div><i class="fa-solid fa-envelope"></i> ghadshisayali2@gmail.com</div>
+  <div><i class="fa-solid fa-location-dot"></i> Mumbai, India</div>
+  <div><i class="fa-solid fa-phone"></i> +91 7977193279</div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Sayali<span>Web</span></div>
+  <div class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-btn">Get Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <div class="badge"><i class="fa-solid fa-crown"></i> Premium Website Design Agency</div>
+    <h1>Build a <span>Premium Website</span> That Grows Your Business</h1>
+    <p>We create modern, luxury, responsive and high-converting websites for businesses, startups, portfolios, eCommerce stores, and digital marketing brands.</p>
+    <a href="#contact" class="btn">Start Your Website</a>
+    <a href="#portfolio" class="btn btn-outline">View Portfolio</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=2074&auto=format&fit=crop" alt="Premium business website">
+      <div class="about-card">
+        <h3>150+</h3>
+        <p>Premium Projects Completed</p>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-title" style="text-align:left;margin-bottom:20px;">
+        <small>About SayaliWeb</small>
+        <h2>Professional Website Solutions for Modern Brands</h2>
+      </div>
+      <p>SayaliWeb helps businesses create a strong online presence using modern UI/UX design, responsive layouts, SEO-friendly structure, and conversion-focused sections.</p>
+      <div class="check-list">
+        <p><i class="fa-solid fa-circle-check"></i> Premium design with modern animations</p>
+        <p><i class="fa-solid fa-circle-check"></i> Mobile responsive and fast loading</p>
+        <p><i class="fa-solid fa-circle-check"></i> Business, portfolio, blog, and eCommerce sections</p>
+        <p><i class="fa-solid fa-circle-check"></i> Contact form, WhatsApp, social links, and pricing</p>
+      </div>
+      <a href="#services" class="btn">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-title reveal">
+    <small>Our Services</small>
+    <h2>Premium Services for Your Business</h2>
+    <p>Everything you need to launch and grow your brand online.</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal"><i class="fa-solid fa-laptop-code"></i><h3>Website Development</h3><p>Responsive websites using HTML, CSS, JavaScript, WordPress, and modern front-end design.</p></div>
+    <div class="card reveal"><i class="fa-solid fa-store"></i><h3>eCommerce Website</h3><p>Online store design for skincare, fashion, digital products, and business brands.</p></div>
+    <div class="card reveal"><i class="fa-solid fa-bullhorn"></i><h3>Digital Marketing</h3><p>Branding, SEO, social media marketing, content sections, and lead generation strategy.</p></div>
+    <div class="card reveal"><i class="fa-solid fa-paintbrush"></i><h3>UI/UX Design</h3><p>Luxury layouts, smooth user experience, attractive colors, and professional typography.</p></div>
+    <div class="card reveal"><i class="fa-solid fa-mobile-screen-button"></i><h3>Mobile Optimization</h3><p>Perfect website view on mobile, tablet, laptop, and desktop devices.</p></div>
+    <div class="card reveal"><i class="fa-solid fa-headset"></i><h3>Website Support</h3><p>Updates, bug fixes, content changes, section additions, and maintenance support.</p></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-title reveal">
+    <small>Our Work</small>
+    <h2>Premium Portfolio</h2>
+    <p>Website ideas for businesses, brands, and online stores.</p>
+  </div>
+  <div class="grid">
+    <div class="card portfolio-card reveal"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop" alt="Marketing"><div class="portfolio-content"><span class="tag">Marketing</span><h3>Digital Marketing Website</h3><p>Modern agency website with services, portfolio, pricing, and lead capture.</p></div></div>
+    <div class="card portfolio-card reveal"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2070&auto=format&fit=crop" alt="Ecommerce"><div class="portfolio-content"><span class="tag">eCommerce</span><h3>Online Store Website</h3><p>Product showcase, categories, contact buttons, and premium shopping design.</p></div></div>
+    <div class="card portfolio-card reveal"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop" alt="Business"><div class="portfolio-content"><span class="tag">Business</span><h3>Corporate Website</h3><p>Professional business website with about, services, team, reviews, and contact.</p></div></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="section-title reveal">
+    <small>Results</small>
+    <h2>Trusted by Growing Brands</h2>
+    <p>We focus on quality, creativity, speed, and client satisfaction.</p>
+  </div>
+  <div class="grid">
+    <div class="stats-box reveal"><h2 class="counter" data-target="150">0</h2><p>Projects Completed</p></div>
+    <div class="stats-box reveal"><h2 class="counter" data-target="100">0</h2><p>Happy Clients</p></div>
+    <div class="stats-box reveal"><h2 class="counter" data-target="5">0</h2><p>Years Experience</p></div>
+    <div class="stats-box reveal"><h2>24/7</h2><p>Support Available</p></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-title reveal">
+    <small>Process</small>
+    <h2>How We Build Your Website</h2>
+    <p>A simple premium process from idea to launch.</p>
+  </div>
+  <div class="grid">
+    <div class="card process-step reveal"><span>1</span><h3>Discovery</h3><p>We understand your business, target audience, goals, and required sections.</p></div>
+    <div class="card process-step reveal"><span>2</span><h3>Design</h3><p>We create a modern premium design with brand colors and professional layout.</p></div>
+    <div class="card process-step reveal"><span>3</span><h3>Development</h3><p>We build the website with responsive code, animations, and smooth sections.</p></div>
+    <div class="card process-step reveal"><span>4</span><h3>Launch</h3><p>We help with final testing, publishing, and future website updates.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-title reveal">
+    <small>Pricing</small>
+    <h2>Premium Website Packages</h2>
+    <p>Select the best plan for your project and business goals.</p>
+  </div>
+  <div class="grid">
+    <div class="card price-card reveal">
+      <h3>Starter</h3>
+      <div class="price">₹4,999</div>
+      <ul>
+        <li><i class="fa-solid fa-check"></i> One Page Website</li>
+        <li><i class="fa-solid fa-check"></i> Mobile Responsive</li>
+        <li><i class="fa-solid fa-check"></i> Contact Section</li>
+        <li><i class="fa-solid fa-check"></i> Basic Animation</li>
+      </ul>
+      <a href="#contact" class="btn">Choose Plan</a>
+    </div>
+    <div class="card price-card popular reveal">
+      <h3>Professional</h3>
+      <div class="price">₹9,999</div>
+      <ul>
+        <li><i class="fa-solid fa-check"></i> 5 Page Website</li>
+        <li><i class="fa-solid fa-check"></i> Premium UI Design</li>
+        <li><i class="fa-solid fa-check"></i> SEO Structure</li>
+        <li><i class="fa-solid fa-check"></i> WhatsApp Button</li>
+      </ul>
+      <a href="#contact" class="btn">Choose Plan</a>
+    </div>
+    <div class="card price-card reveal">
+      <h3>Business Pro</h3>
+      <div class="price">₹19,999</div>
+      <ul>
+        <li><i class="fa-solid fa-check"></i> eCommerce Layout</li>
+        <li><i class="fa-solid fa-check"></i> Product Sections</li>
+        <li><i class="fa-solid fa-check"></i> Blog + Portfolio</li>
+        <li><i class="fa-solid fa-check"></i> Full Support</li>
+      </ul>
+      <a href="#contact" class="btn">Choose Plan</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-title reveal">
+    <small>Testimonials</small>
+    <h2>Client Reviews</h2>
+    <p>What clients say about our premium website service.</p>
+  </div>
+  <div class="review-box reveal">
+    <i class="fa-solid fa-quote-left"></i>
+    <p id="reviewText">The website design looks premium, modern, and professional. It helped my business look more trustworthy online.</p>
+    <h3 id="reviewName">Sarah Williams</h3>
+  </div>
+  <div class="review-controls">
+    <button onclick="prevReview()"><i class="fa-solid fa-arrow-left"></i></button>
+    <button onclick="nextReview()"><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-title reveal">
+    <small>FAQ</small>
+    <h2>Frequently Asked Questions</h2>
+    <p>Answers to common website project questions.</p>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-question">How many days will it take to complete my website? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-answer">A basic website can take 3 to 7 days. A premium business or eCommerce website may take 7 to 15 days depending on content and features.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-question">Can you make my website mobile friendly? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-answer">Yes, every website is fully responsive and works smoothly on mobile, tablet, laptop, and desktop.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-question">Can you add portfolio, pricing and WhatsApp button? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-answer">Yes, portfolio, pricing, testimonials, contact form, social icons, and WhatsApp button can be added.</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-title reveal">
+    <small>Contact</small>
+    <h2>Start Your Premium Website</h2>
+    <p>Send your details and let’s build your professional online presence.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-form reveal">
+      <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Website Type / Subject">
+        <textarea rows="6" placeholder="Tell us about your website project" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+    <div class="contact-info reveal">
+      <h3>Business Information</h3><br>
+      <p><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra, India</p>
+      <p><i class="fa-solid fa-phone"></i> +91 7977193279</p>
+      <p><i class="fa-solid fa-envelope"></i> ghadshisayali2@gmail.com</p>
+      <p><i class="fa-solid fa-clock"></i> Monday - Saturday: 10 AM - 7 PM</p>
+      <br>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>SayaliWeb Premium</span> | All Rights Reserved</p>
+</footer>
+
+<a href="#home" class="backtop"><i class="fa-solid fa-arrow-up"></i></a>
+<a class="whatsapp" href="https://wa.me/917977193279" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+// PRELOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('preloader').style.display='none';
+  },900);
+});
+
+// MOBILE MENU
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+  navLinks.classList.toggle('active');
+});
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click',()=>navLinks.classList.remove('active'));
+});
+
+// REVEAL ANIMATION
+function reveal(){
+  document.querySelectorAll('.reveal').forEach(item=>{
+    const top = item.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      item.classList.add('active');
+    }
+  });
+}
+window.addEventListener('scroll',reveal);
+reveal();
+
+// COUNTER
+let counted = false;
+function counterStart(){
+  const stats = document.querySelector('.stats');
+  if(!stats) return;
+  const top = stats.getBoundingClientRect().top;
+  if(top < window.innerHeight - 120 && !counted){
+    counted = true;
+    document.querySelectorAll('.counter').forEach(counter=>{
+      const target = Number(counter.dataset.target);
+      let count = 0;
+      const speed = target / 90;
+      function update(){
+        count += speed;
+        if(count < target){
+          counter.innerText = Math.ceil(count) + '+';
+          requestAnimationFrame(update);
+        }else{
+          counter.innerText = target + '+';
+        }
+      }
+      update();
+    });
+  }
+}
+window.addEventListener('scroll',counterStart);
+
+// TESTIMONIAL SLIDER
+const reviews = [
+  {text:'The website design looks premium, modern, and professional. It helped my business look more trustworthy online.', name:'Sarah Williams'},
+  {text:'Very clean design, fast delivery, and mobile-friendly layout. Perfect for my startup website.', name:'Daniel Smith'},
+  {text:'The premium UI and sections made my brand look high quality. I loved the animations and contact design.', name:'Olivia Brown'},
+  {text:'My portfolio website looks professional and helped me share my work with clients easily.', name:'Priya Sharma'}
+];
+let reviewIndex = 0;
+function showReview(){
+  document.getElementById('reviewText').innerText = reviews[reviewIndex].text;
+  document.getElementById('reviewName').innerText = reviews[reviewIndex].name;
+}
+function nextReview(){
+  reviewIndex = (reviewIndex + 1) % reviews.length;
+  showReview();
+}
+function prevReview(){
+  reviewIndex = (reviewIndex - 1 + reviews.length) % reviews.length;
+  showReview();
+}
+setInterval(nextReview,4500);
+
+// FAQ
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item=>{
+  item.querySelector('.faq-question').addEventListener('click',()=>{
+    item.classList.toggle('active');
+  });
+});
+
+// CONTACT FORM DEMO
+function sendMessage(e){
+  e.preventDefault();
+  alert('Thank you! Your premium website enquiry has been submitted.');
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>
